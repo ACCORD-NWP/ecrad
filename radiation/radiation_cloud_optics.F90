@@ -354,6 +354,27 @@ contains
                     &  config%cloud_optics%liq_coeff_sw, &
                     &  lwp_in_cloud, cloud%re_liq(jcol,jlev), &
                     &  od_sw_liq, scat_od_sw_liq, g_sw_liq)
+            else if (config%i_liq_model == ILiquidModelJahangir) then
+              ! Compute longwave properties
+              call calc_liq_optics_socrates(config%n_bands_lw, &
+                   &  config%cloud_optics%liq_coeff_lw, &
+                   &  lwp_in_cloud, cloud%re_liq(jcol,jlev), &
+                   &  od_lw_liq, scat_od_lw_liq, g_lw_liq)
+              ! Compute shortwave properties
+              call calc_liq_optics_jahangir(config%n_bands_sw, &
+                   &  config%cloud_optics%liq_coeff_sw, &
+                   &  lwp_in_cloud, cloud%re_liq(jcol,jlev), &
+                   &  od_sw_liq, scat_od_sw_liq, g_sw_liq)
+            else if (config%i_liq_model == ILiquidModelNielsen) then
+              ! Compute longwave properties
+              call calc_liq_optics_socrates(config%n_bands_lw, &
+                   &  config%cloud_optics%liq_coeff_lw, &
+                   &  lwp_in_cloud, cloud%re_liq(jcol,jlev), &
+                   &  od_lw_liq, scat_od_lw_liq, g_lw_liq)
+              call calc_liq_optics_nielsen(config%n_bands_sw, &
+                   &  config%cloud_optics%liq_coeff_sw, &
+                   &  lwp_in_cloud, cloud%re_liq(jcol,jlev), &
+                   &  od_sw_liq, scat_od_sw_liq, g_sw_liq)
               else
                 write(nulerr,*) '*** Error: Unknown liquid model with code', &
                     &          config%i_liq_model
